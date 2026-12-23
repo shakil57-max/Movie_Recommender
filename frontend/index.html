@@ -9,8 +9,8 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #ffffff;
-      color: #111111;
+      background-color: #131520;
+      color: #fff;
       min-height: 100vh;
     }
     /* Navbar */
@@ -19,20 +19,20 @@
       justify-content: space-between;
       align-items: center;
       padding: 20px 40px;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e0e0e0;
+      background-color: #131520;
+      border-bottom: 1px solid #2a2c3a;
     }
     .logo {
       font-size: 24px;
       font-weight: 700;
-      color: #111111;
+      color: #fff;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .logo span { color: #6c4cff; }
+    .logo span { color: #9b6dff; }
     .logo-icon {
-      background: #6c4cff;
+      background: #9b6dff;
       padding: 6px;
       border-radius: 8px;
       display: flex;
@@ -44,14 +44,14 @@
       gap: 30px;
     }
     .nav-links a {
-      color: #555555;
+      color: #a0a3b8;
       text-decoration: none;
       font-weight: 500;
       font-size: 15px;
       transition: color 0.2s;
     }
     .nav-links a.active, .nav-links a:hover {
-      color: #111111;
+      color: #fff;
     }
 
     /* Hero Section */
@@ -63,11 +63,10 @@
       font-size: 42px;
       font-weight: 800;
       margin-bottom: 15px;
-      color: #111111;
     }
-    .hero h1 span { color: #6c4cff; }
+    .hero h1 span { color: #9b6dff; }
     .hero p {
-      color: #555555;
+      color: #a0a3b8;
       font-size: 18px;
       margin-bottom: 40px;
     }
@@ -81,8 +80,8 @@
     .search-box {
       display: flex;
       align-items: center;
-      background: #f5f5f5;
-      border: 1px solid #e0e0e0;
+      background: #1c1f2e;
+      border: 1px solid #2a2c3a;
       border-radius: 12px;
       padding: 0 20px;
       width: 100%;
@@ -90,22 +89,22 @@
     .search-box input {
       background: transparent;
       border: none;
-      color: #111111;
+      color: #fff;
       font-size: 16px;
       padding: 18px 10px;
       width: 100%;
       outline: none;
     }
     .search-box input::placeholder {
-      color: #999999;
+      color: #6b6e85;
     }
     .search-box svg {
-      color: #999999;
+      color: #6b6e85;
       width: 20px;
       height: 20px;
     }
     .search-btn {
-      background: #6c4cff;
+      background: #9b6dff;
       color: #fff;
       border: none;
       padding: 0 30px;
@@ -118,7 +117,7 @@
       gap: 8px;
       transition: background 0.2s;
     }
-    .search-btn:hover { background: #5538e0; }
+    .search-btn:hover { background: #8352f0; }
 
     /* Results Section */
     .results-container {
@@ -133,10 +132,9 @@
       font-size: 20px;
       font-weight: 600;
       margin-bottom: 30px;
-      color: #111111;
     }
     .results-header svg {
-      color: #6c4cff;
+      color: #9b6dff;
       width: 24px;
       height: 24px;
     }
@@ -146,22 +144,22 @@
       gap: 25px;
     }
     .movie-card {
-      background: #ffffff;
+      background: #1c1f2e;
       border-radius: 12px;
       overflow: hidden;
       transition: transform 0.2s;
       cursor: pointer;
-      border: 1px solid #e0e0e0;
+      border: 1px solid #2a2c3a;
     }
     .movie-card:hover {
       transform: translateY(-5px);
-      border-color: #6c4cff;
+      border-color: #9b6dff;
     }
     .movie-poster {
       width: 100%;
       aspect-ratio: 2/3;
       object-fit: cover;
-      background: #f0f0f0;
+      background: #2a2c3a;
     }
     .movie-info {
       padding: 15px;
@@ -170,15 +168,14 @@
       font-size: 16px;
       font-weight: 600;
       margin-bottom: 8px;
-      color: #111111;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .movie-genre {
       display: inline-block;
-      background: rgba(108, 76, 255, 0.1);
-      color: #6c4cff;
+      background: rgba(155, 109, 255, 0.15);
+      color: #9b6dff;
       padding: 4px 12px;
       border-radius: 20px;
       font-size: 12px;
@@ -186,13 +183,13 @@
     }
     .error {
       text-align: center;
-      color: #d63333;
+      color: #ff6b6b;
       margin-top: 20px;
       font-size: 16px;
     }
     .loading {
       text-align: center;
-      color: #555555;
+      color: #a0a3b8;
       margin-top: 40px;
       font-size: 18px;
     }
@@ -244,9 +241,7 @@
 
   <div id="loading" class="loading hidden">Loading recommendations...</div>
 
-  <!-- Connect frontend with backend , button function -->
   <script>
-    // Connect to backend API
     const API_BASE = "http://localhost:5000";
 
     function handleKeyPress(e) {
@@ -271,7 +266,6 @@
       loading.classList.remove("hidden");
 
       try {
-        // Send request to backend
         const res = await fetch(`${API_BASE}/similar_movies?query=${encodeURIComponent(query)}`);
         const data = await res.json();
 
