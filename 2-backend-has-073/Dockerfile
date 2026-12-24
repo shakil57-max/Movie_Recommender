@@ -19,7 +19,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy backend code
 COPY backend/ .
 
-# Copy ML model and data (from root context)
+# Copy ML model and data (from root context) connect back with ml
 COPY ml/model.pkl /ml/model.pkl
 COPY ml/movies.pkl /ml/movies.pkl
 COPY ml/data /ml/data
